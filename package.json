@@ -1,0 +1,19 @@
+{
+  "name": "project-rave-spread-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aster x Bybit RAVE perpetual 24h spread monitor MVP",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ws": "^8.18.1"
+  }
+}

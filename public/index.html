@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAVE 24h 价差监控</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">ASTER × BYBIT</p>
+          <h1>RAVE 合约 24h 历史开/关仓价差监控</h1>
+          <p class="hero-copy">
+            开仓价差 = Bybit 买一 - Aster 卖一；关仓价差 = Aster 买一 - Bybit 卖一。
+          </p>
+        </div>
+        <div class="hero-status-card">
+          <div class="status-row">
+            <span>服务状态</span>
+            <strong id="serverStatus">初始化中</strong>
+          </div>
+          <div class="status-row">
+            <span>采样频率</span>
+            <strong id="sampleInterval">-</strong>
+          </div>
+          <div class="status-row">
+            <span>数据窗口</span>
+            <strong>24h</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="card controls-card">
+          <div class="section-title-row">
+            <h2>监控参数</h2>
+            <span class="pill pill-accent" id="symbolBadge">RAVEUSDT</span>
+          </div>
+          <div class="controls-grid">
+            <label>
+              聚合粒度
+              <select id="stepSeconds">
+                <option value="1">1 秒</option>
+                <option value="5" selected>5 秒</option>
+                <option value="10">10 秒</option>
+                <option value="30">30 秒</option>
+                <option value="60">60 秒</option>
+              </select>
+            </label>
+            <label>
+              历史范围
+              <select id="rangeHours">
+                <option value="1">1 小时</option>
+                <option value="6">6 小时</option>
+                <option value="12">12 小时</option>
+                <option value="24" selected>24 小时</option>
+              </select>
+            </label>
+            <button id="refreshButton" class="primary-button" type="button">立即刷新</button>
+          </div>
+        </section>
+
+        <section class="card summary-card">
+          <div class="section-title-row">
+            <h2>最新快照</h2>
+            <span class="pill" id="updatedAt">-</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>开仓价差（%）</span>
+              <strong id="openSpreadValue">-</strong>
+            </div>
+            <div class="stat-card">
+              <span>关仓价差（%）</span>
+              <strong id="closeSpreadValue">-</strong>
+            </div>
+            <div class="stat-card">
+              <span>Aster 买一 / 卖一</span>
+              <strong id="asterQuote">-</strong>
+            </div>
+            <div class="stat-card">
+              <span>Bybit 买一 / 卖一</span>
+              <strong id="bybitQuote">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card venue-card">
+          <div class="section-title-row">
+            <h2>交易所连接</h2>
+          </div>
+          <div class="venue-grid">
+            <div class="venue-status">
+              <span>Aster</span>
+              <strong id="asterStatus">-</strong>
+              <small id="asterSource">-</small>
+            </div>
+            <div class="venue-status">
+              <span>Bybit</span>
+              <strong id="bybitStatus">-</strong>
+              <small id="bybitSource">-</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="card chart-card">
+          <div class="section-title-row chart-title-row">
+            <h2>24h 历史开/关仓价差百分比曲线</h2>
+            <span class="chart-caption">无效数据会自动断点显示</span>
+          </div>
+          <div id="spreadChart" class="chart"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
